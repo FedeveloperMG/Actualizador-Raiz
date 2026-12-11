@@ -553,32 +553,46 @@ function increaseAll(){
 
 async function downloadImage(){
 
-    if(typeof html2canvas==="undefined"){
+    const canvas = await html2canvas(
+        document.getElementById("capture"),
+        {
+            scale:2,
+            backgroundColor:"#f6eedb"
+        }
+    );
 
-        alert(
-            "html2canvas no está disponible."
+    const image =
+        canvas.toDataURL(
+            "image/jpeg",
+            0.95
         );
 
+    const isIOS =
+        /iPad|iPhone|iPod/.test(
+            navigator.userAgent
+        );
+
+    if(isIOS){
+
+        const win =
+            window.open();
+
+        win.document.write(`
+            <body style="margin:0">
+                <img
+                    src="${image}"
+                    style="width:100%"
+                >
+            </body>
+        `);
+
         return;
-
     }
-
-    const canvas = await html2canvas(
-    document.getElementById("capture"),
-    {
-        scale:2,
-        backgroundColor:"#f6eedb"
-    }
-);
 
     const a =
         document.createElement("a");
 
-    a.href =
-    canvas.toDataURL(
-        "image/jpeg",
-        0.95
-    );
+    a.href = image;
 
     a.download =
         "RAIZ_Lista_Precios.jpg";
@@ -586,7 +600,6 @@ async function downloadImage(){
     a.click();
 
 }
-
 renderEditor();
 renderCatalog();
 
