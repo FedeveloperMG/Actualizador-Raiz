@@ -299,10 +299,6 @@ Aplicar %
 Descargar JPG
 </button>
 
-<button onclick="generateImage()">
-Generar Imagen
-</button>
-
 <div id="previewContainer" style="padding:20px;display:none;">
 
     <h3>Vista previa</h3>
@@ -570,38 +566,7 @@ function increaseAll(){
 
     });
 
-    async function generateImage(){
-
-    const canvas = await html2canvas(
-        document.getElementById("capture"),
-        {
-            scale:2,
-            backgroundColor:"#f6eedb"
-        }
-    );
-
-    const image =
-        canvas.toDataURL(
-            "image/jpeg",
-            0.95
-        );
-
-    document.getElementById(
-        "preview"
-    ).src = image;
-
-    document.getElementById(
-        "previewContainer"
-    ).style.display = "block";
-
-}
-    
-    renderEditor();
-    renderCatalog();
-
-}
-
-async function downloadImage(){
+    async function downloadImage(){
 
     const canvas = await html2canvas(
         document.getElementById("capture"),
