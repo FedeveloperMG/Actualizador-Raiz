@@ -299,6 +299,30 @@ Aplicar %
 Descargar JPG
 </button>
 
+<button onclick="generateImage()">
+Generar Imagen
+</button>
+
+<div id="previewContainer" style="padding:20px;display:none;">
+
+    <h3>Vista previa</h3>
+
+    <p>
+        Mantener presionada la imagen para guardarla
+    </p>
+
+    <img
+        id="preview"
+        style="
+            width:100%;
+            max-width:500px;
+            border:1px solid #ccc;
+            border-radius:10px;
+        "
+    >
+
+</div>
+
 </div>
 
 <div class="editor" id="editor"></div>
@@ -546,6 +570,32 @@ function increaseAll(){
 
     });
 
+    async function generateImage(){
+
+    const canvas = await html2canvas(
+        document.getElementById("capture"),
+        {
+            scale:2,
+            backgroundColor:"#f6eedb"
+        }
+    );
+
+    const image =
+        canvas.toDataURL(
+            "image/jpeg",
+            0.95
+        );
+
+    document.getElementById(
+        "preview"
+    ).src = image;
+
+    document.getElementById(
+        "previewContainer"
+    ).style.display = "block";
+
+}
+    
     renderEditor();
     renderCatalog();
 
@@ -553,32 +603,46 @@ function increaseAll(){
 
 async function downloadImage(){
 
-    if(typeof html2canvas==="undefined"){
+    const canvas = await html2canvas(
+        document.getElementById("capture"),
+        {
+            scale:2,
+            backgroundColor:"#f6eedb"
+        }
+    );
 
-        alert(
-            "html2canvas no está disponible."
+    const image =
+        canvas.toDataURL(
+            "image/jpeg",
+            0.95
         );
 
+    const isIOS =
+        /iPad|iPhone|iPod/.test(
+            navigator.userAgent
+        );
+
+    if(isIOS){
+
+        const win =
+            window.open();
+
+        win.document.write(`
+            <body style="margin:0">
+                <img
+                    src="${image}"
+                    style="width:100%"
+                >
+            </body>
+        `);
+
         return;
-
     }
-
-    const canvas = await html2canvas(
-    document.getElementById("capture"),
-    {
-        scale:2,
-        backgroundColor:"#f6eedb"
-    }
-);
 
     const a =
         document.createElement("a");
 
-    a.href =
-    canvas.toDataURL(
-        "image/jpeg",
-        0.95
-    );
+    a.href = image;
 
     a.download =
         "RAIZ_Lista_Precios.jpg";
